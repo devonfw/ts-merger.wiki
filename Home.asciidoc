@@ -11,6 +11,7 @@ Currently, the merger supports the following nodes:
 . ClassDeclaration
 . Constructor
 . MethodDeclaration
+. Parameter
 . PropertyDeclaration
 . Decorator
 . ObjectLiteralExpression
