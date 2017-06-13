@@ -1,0 +1,19 @@
+:toc:
+toc::[]
+
+= API Definitions
+The TypeScript merger has his own objects that each one defines the respective TypeScrit AST node.
+
+For example, a ClassDeclaration node is defined at the ClassDeclaration.ts:
+[source, typescript]
+export class ClassDeclaration extends GeneralInterface {
+    private decorators: Decorator [] = [];
+    private heritages: String[] = [];
+    private modifiers: String[] = [];
+    private methods: Method[] = [];
+    private properties: PropertyDeclaration[] = [];
+    private construct: Constructor = new Constructor();
+}
+
+Each definition must have his own __toString()__ and __merge()__ methods.
+Almost every node has type and identifier
