@@ -7,7 +7,9 @@ TS-Merger is a tool designed to parse and merge a base and a patch file into one
 
 Currently, the merger supports the following nodes:
 
+. ImportDeclaration
 . ClassDeclaration
+. Constructor
 . MethodDeclaration
 . PropertyDeclaration
 . Decorator
@@ -15,11 +17,15 @@ Currently, the merger supports the following nodes:
 . ArrayLiteralExpression
 . PropertyAssignment
 . CallExpression
+. VariableAssignment
+. Body (partially)
 
 == Requirements
 
 . Node 6.9.2 or higher
 . Webpack
+[source, cmd]
+npm install -g webpack
 
 == Optional requirements
 
@@ -28,7 +34,7 @@ Currently, the merger supports the following nodes:
 npm install -g ts-node
 . yarn
 [source,cmd]
-npm install -g webpack
+npm install -g yarn
 
 = Usage
 
