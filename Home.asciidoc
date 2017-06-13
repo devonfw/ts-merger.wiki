@@ -1,0 +1,45 @@
+:toc:
+toc::[]
+
+= TypeScript Merger
+
+TS-Merger is a tool designed to parse and merge a base and a patch file into one single file depending on the merge strategy defined.
+
+Currently, the merger supports the following nodes:
+
+. ClassDeclaration
+. MethodDeclaration
+. PropertyDeclaration
+. Decorator
+. ObjectLiteralExpression
+. ArrayLiteralExpression
+. PropertyAssignment
+. CallExpression
+
+== Requirements
+
+. Node 6.9.2 or higher
+. Webpack
+
+== Optional requirements
+
+. ts-node
+[source,cmd]
+npm install -g ts-node
+. yarn
+[source,cmd]
+npm install -g webpack
+
+= Usage
+
+The TS Merger can be launched in two ways depending the file you want to launch:
+
+. Launching the TS code directly
+[source, cmd]
+ts-node src\index.ts <<MERGE_STRATEGY>> <<BASE_FILE_PATH>> <<PATCH_FILE_PATH>>
+
+. From compiled JS file resultant from webpack:
+[source, cmd]
+node dist\tsmerger.js <<MERGE_STRATEGY>> <<BASE_FILE_PATH>> <<PATCH_FILE_PATH>>
+
+Being MERGE_STRATEGY *true* or *false* to override or not
