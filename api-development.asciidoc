@@ -4,7 +4,7 @@ toc::[]
 = API Definitions
 . The TypeScript merger has his own objects that each one defines the respective TypeScrit AST node.
 . Each definition must have his own __toString()__ and __merge()__ methods.
-. If the new node object will have identifier and type, it must extends the GeneralInterface class.
+. If the new node object will have identifier and type, it must extends the GeneralInterface class. The GeneralInterface class only has identifier and type attributes as String type.
 
 For example, a ClassDeclaration node is defined at the ClassDeclaration.ts:
 [source, typescript]
