@@ -19,7 +19,8 @@ Currently, the merger supports the following nodes:
 . PropertyAssignment
 . CallExpression
 . VariableAssignment
-. Body (partially)
+. Body (only merges variable declarations with same identifier)
+. FunctionDeclaration
 
 == Requirements
 
