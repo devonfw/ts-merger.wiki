@@ -39,7 +39,7 @@ the current definitions are:
 
 == Mapping the AST node into the new object
 
-Reading the TS code from the input files we get the AST. Afterwards, the AST is read in a loop to get the different node type. Once the node is a node type we want to map, just we apply the correspondent mapping method:
+Reading the TS code from the input files we get the AST. Afterwards, the AST is read in a loop to get the different node type. Once the node is a node type we want to map, just we apply the correspondent mapping method from the *MappingTool*:
 
 * Read the source TS files:
 
@@ -93,7 +93,7 @@ Once we have all nodes mapped, just call the merge method from TSFile class. The
 [source, typescript]
 baseFile.merge(patchFile, patchOverrides);
 
-The merge method from TSFile will make use of MergeTools the perform the correspondent merge process for every definition.
+The merge method from TSFile will make use of *MergeTool* the perform the correspondent merge process for every definition.
 
 [source, TypeScript]
 merge(patchFile: TSFile, patchOverrides: boolean) {
