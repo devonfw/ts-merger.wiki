@@ -5,7 +5,7 @@ toc::[]
 
 TS-Merger is a tool designed to parse and merge a base and a patch file into one single file depending on the merge strategy defined.
 
-Currently, the merger supports the following nodes:
+Currently, the merger supports the following AST node types:
 
 . ImportDeclaration
 . ClassDeclaration
