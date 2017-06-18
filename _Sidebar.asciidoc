@@ -1,7 +1,0 @@
-=== Overview
-* link:Home[Introduction]
-* link:Guide-to-the-Reader[Guide to the Reader]
-
-=== Development
-* link:development[Development Guide]
-
