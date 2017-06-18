@@ -3,5 +3,5 @@
 * link:Guide-to-the-Reader[Guide to the Reader]
 
 === Development
-* link:api-development[API]
+* link:development[Development Guide]
 
