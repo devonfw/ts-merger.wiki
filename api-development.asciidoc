@@ -3,7 +3,7 @@ toc::[]
 
 = API Definitions
 == Adding new AST node support
-. The TypeScript merger has his own objects that each one defines the respective TypeScrit AST node.
+. The TypeScript merger has his own objects that defines the respective TypeScrit AST node.
 . Each definition must have his own __toString()__ and __merge()__ methods.
 . If the new node object will have identifier and type, it must extends the GeneralInterface class. The GeneralInterface class only has identifier and type attributes as String type.
 . The new object class must has setter/getters for every attribute and add element methods for array attributes.
@@ -19,5 +19,92 @@ export class ClassDeclaration extends GeneralInterface {
     private construct: Constructor = new Constructor();
 }
 
+the current definitions are:
+
+* TSFile:
+. Array of ImportClause
+. A ClassDeclaration
+. Array of VariableStatement
+* ClassDeclaration
+. Array of Decorator
+. Array of PropertyDeclaration
+. Array of Method
+. A Constructor
+* Method
+. Array of Decorator
+. Array of Parameter
+. A BodyMethod
+* PropertyDeclaration
+. Array of Decorator
+
 == Mapping the AST node into the new object
+
+Reading the TS code from the input files we get the AST. Afterwards, the AST is read in a loop to get the different node type. Once the node is a node type we want to map, just we apply the correspondent mapping method:
+
+* Read the source TS files:
+
+[source, typescript]
+let sourceFilePatch: ts.SourceFile = ts.createSourceFile(filePatch, fs.readFileSync(filePatch).toString(), ts.ScriptTarget.ES2016, false);
+let sourceFile: ts.SourceFile = ts.createSourceFile(fileBase, fs.readFileSync(fileBase).toString(), ts.ScriptTarget.ES2016, false);
+
+* Looping over the AST:
+
+[source, typescript]
+sourceFile.getChildAt(0).getChildren().forEach(child => {
+...
+..
+.
+}
+
+* Every TypeScript node has a type number. This number can change from one version of TypeScript to another, so we must use the SyntaxKind library:
+[source, typescript]
+ts.SyntaxKind.ImportDeclaration
+ts.SyntaxKind.ClassDeclaration
+...
+..
+.
+
+* Map the AST node into our defined object (the start point will be the TSFile mapping):
+
+[source, typescript]
+export function mapFile(sourceFile: ts.SourceFile) {
+    let file: TSFile = new TSFile();
+    sourceFile.getChildAt(0).getChildren().forEach(child => {
+        switch(child.kind){
+            case ts.SyntaxKind.ImportDeclaration:
+                file.addImport(mapImport((<ts.ImportDeclaration>child)));
+            break;
+            case ts.SyntaxKind.ClassDeclaration:
+                file.setClass(mapClass(<ts.ClassDeclaration>child, sourceFile));
+            break;
+            case ts.SyntaxKind.VariableStatement:
+                file.addVariable(mapVariableStatement((<ts.VariableStatement>child), sourceFile));
+            break;
+        }
+    });
+    return file;
+}
+
+From here, every needed mapping will be called when needed.
+
+== Merging
+
+Once we have all nodes mapped, just call the merge method from TSFile class. The merge strategy must be passed as argument to these methods.
+[source, typescript]
+baseFile.merge(patchFile, patchOverrides);
+
+The merge method from TSFile will make use of MergeTools the perform the correspondent merge process for every definition.
+
+[source, TypeScript]
+merge(patchFile: TSFile, patchOverrides: boolean) {
+    mergeTools.mergeImports(this, patchFile);
+    mergeTools.mergeClass(this, patchFile, patchOverrides);
+    mergeTools.mergeVariables(this, patchFile, patchOverrides);
+}
+
+The merge for every definiton are called:
+[source, typescript]
+baseObject.merge(patchObject, patchOverrides)
+
+Being baseObject and patchObject of the same definition type.
 
