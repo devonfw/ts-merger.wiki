@@ -1,8 +1,8 @@
 :toc:
 toc::[]
 
-= API Definitions
-== Adding new AST node support
+= Development
+== Defining API
 . The TypeScript merger has his own objects that defines the respective TypeScrit AST node.
 . Each definition must have his own __toString()__ and __merge()__ methods.
 . If the new node object will have identifier and type, it must extends the GeneralInterface class. The GeneralInterface class only has identifier and type attributes as String type.
