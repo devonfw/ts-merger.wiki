@@ -39,7 +39,8 @@ the current definitions are:
 
 == Mapping the AST node into the new object
 
-Reading the TS code from the input files we get the AST. Afterwards, the AST is read in a loop to get the different node type. Once the node is a node type we want to map, just we apply the correspondent mapping method from the *MappingTool*:
+Reading the TS code from the input files we get the AST. Afterwards, the AST is read in a loop to get the different node type. Once the node is a node type we want to map, just we apply the correspondent mapping method from the *MappingTool*.
+The mapping method are appliead in cascade starting from the TSFile mapping:
 
 * Read the source TS files:
 
@@ -89,7 +90,7 @@ From here, every needed mapping will be called when needed.
 
 == Merging
 
-Once we have all nodes mapped, just call the merge method from TSFile class. The merge strategy must be passed as argument to these methods.
+In the same way as the mapping works, the merge is applied in cascade. Once we have all nodes mapped, just call the merge method from TSFile class. The merge strategy must be passed as argument to these methods.
 [source, typescript]
 baseFile.merge(patchFile, patchOverrides);
 
@@ -108,3 +109,6 @@ baseObject.merge(patchObject, patchOverrides)
 
 Being baseObject and patchObject of the same definition type.
 
+== Ouput
+
+To get the resultant code as string, it works in the same way as the Map and merge proccess do. Just call the __toString()__ method from the TSFile object and it will call every __toString()__ method from every object when needed in cascade.
