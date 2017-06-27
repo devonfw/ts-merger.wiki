@@ -76,7 +76,7 @@ export function mapFile(sourceFile: ts.SourceFile) {
                 file.addImport(mapImport((<ts.ImportDeclaration>child)));
             break;
             case ts.SyntaxKind.ClassDeclaration:
-                file.setClass(mapClass(<ts.ClassDeclaration>child, sourceFile));
+                file.addClass(mapClass(<ts.ClassDeclaration>child, sourceFile));
             break;
             case ts.SyntaxKind.VariableStatement:
                 file.addVariable(mapVariableStatement((<ts.VariableStatement>child), sourceFile));
