@@ -3,3 +3,4 @@
 
 === Development
 * link:development[Development Guide]
+* link:releasing[Releasing]
