@@ -44,10 +44,23 @@ The TS Merger can be launched in two ways depending the file you want to launch:
 
 . Launching the TS code directly
 [source, cmd]
-ts-node src\index.ts <<MERGE_STRATEGY>> <<BASE_FILE_PATH>> <<PATCH_FILE_PATH>>
+ts-node src\index.ts -f -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>> -o <<OUTPUT_FILE_PATH>> -e <<ENCODING>>
+
+[source, cmd]
+ts-node src\index.ts -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>> -e <<ENCODING>>
+
+[source, cmd]
+ts-node src\index.ts -f -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>>
 
 . From compiled JS file resultant from webpack:
 [source, cmd]
-node dist\tsmerger.js <<MERGE_STRATEGY>> <<BASE_FILE_PATH>> <<PATCH_FILE_PATH>>
+node dist\tsmerger.js -f -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>> -o <<OUTPUT_FILE_PATH>> -e <<ENCODING>>
 
-Being MERGE_STRATEGY *true* or *false* to override or not
+[source, cmd]
+node dist\tsmerger.js -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>> -e <<ENCODING>>
+
+[source, cmd]
+node dist\tsmerger.js -f -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>>
+
+. To set patchOverride to **true** just use the `-f` flag
+. If not `-o` or `-e` flags are used, no output file will be generated and UTF-8 encoding will be used.
