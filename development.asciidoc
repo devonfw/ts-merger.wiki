@@ -112,3 +112,4 @@ Being baseObject and patchObject of the same definition type.
 == Ouput
 
 To get the resultant code as string, it works in the same way as the Map and merge proccess do. Just call the __toString()__ method from the TSFile object and it will call every __toString()__ method from every object when needed in cascade.
+The resultant string code can be written into a TS file if the '-o' argument is defined.
