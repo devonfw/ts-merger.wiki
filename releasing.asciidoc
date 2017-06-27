@@ -1,3 +1,6 @@
+:toc:
+toc::[]
+
 = Releasing
 
 The merger is used for CobiGen and has his own NPM module, so the release must be donw in two ways.
