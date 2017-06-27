@@ -43,18 +43,24 @@ npm install -g yarn
 The TS Merger can be launched in two ways depending the file you want to launch:
 
 . Launching the TS code directly
+
 [source, cmd]
 ts-node src\index.ts -f -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>> -o <<OUTPUT_FILE_PATH>> -e <<ENCODING>>
+
 [source, cmd]
 ts-node src\index.ts -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>> -e <<ENCODING>>
+
 [source, cmd]
 ts-node src\index.ts -f -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>>
 
 . From compiled JS file resultant from webpack:
+
 [source, cmd]
 node dist\tsmerger.js -f -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>> -o <<OUTPUT_FILE_PATH>> -e <<ENCODING>>
+
 [source, cmd]
 node dist\tsmerger.js -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>> -e <<ENCODING>>
+
 [source, cmd]
 node dist\tsmerger.js -f -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>>
 
