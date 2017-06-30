@@ -11,15 +11,9 @@ Currently, the merger supports the following AST node types:
 . ClassDeclaration
 . Constructor
 . MethodDeclaration
-. Parameter
 . PropertyDeclaration
 . Decorator
-. ObjectLiteralExpression
-. ArrayLiteralExpression
-. PropertyAssignment
-. CallExpression
-. VariableAssignment
-. Body (only merges variable declarations with same identifier)
+. Body (no merging but conflict handling)
 . FunctionDeclaration
 
 == Requirements
