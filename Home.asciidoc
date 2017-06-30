@@ -40,11 +40,11 @@ The supported flags are
 |====
 |argument|alias|description
 
-|--basePath|-b|Required. The path of the base file.
-|--patchFile|-p|Required. The path of the patch file
-|--outputPath|-o|Required. The path of the result file to be created
-|--encoding|-e|Optional. The used encoding name. Defaults to `UTF-8`
-|--patchOverride|-f|Optional. Sets the `patchOverride` flag to true (no argument needed). If not set the default is `false`
+|`--basePath`|`-b`|Required. The path of the base file.
+|`--patchFile`|`-p`|Required. The path of the patch file
+|`--outputPath`|`-o`|Required. The path of the result file to be created
+|`--encoding`|`-e`|Optional. The used encoding name. Defaults to `UTF-8`
+|`--patchOverride`|`-f`|Optional. Sets the `patchOverride` flag to true (no argument needed). If not set the default is `false`
 |====
 
 . **Launching the TS code directly**
