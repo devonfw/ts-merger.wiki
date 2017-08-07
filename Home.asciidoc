@@ -26,47 +26,4 @@ npm install -g webpack
 [source,cmd]
 npm install -g yarn
 
-= Usage
-
-The TS Merger can be launched in two ways depending the file you want to launch. To set patchOverride to **true** just use the `-f` flag and, if not `-o` or `-e` flags are used, no output file will be generated and UTF-8 encoding will be used by default.
-
-The supported flags are
-|====
-|argument|alias|description
-
-|`--basePath`|`-b`|Required. The path of the base file.
-|`--patchFile`|`-p`|Required. The path of the patch file
-|`--outputPath`|`-o`|Required. The path of the result file to be created
-|`--encoding`|`-e`|Optional. The used encoding name. Defaults to `UTF-8`
-|`--patchOverride`|`-f`|Optional. Sets the `patchOverride` flag to true (no argument needed). If not set the default is `false`
-|====
-
-. **Launching the TS code directly**
-
-Example with patchOverrides, output file and encoding:
-[source, cmd]
-ts-node src\index.ts -f -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>> -o <<OUTPUT_FILE_PATH>> -e <<ENCODING>>
-
-Example without patch overrides and output file
-[source, cmd]
-ts-node src\index.ts -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>> -e <<ENCODING>>
-
-Example without patchOverrides, output file and encoding
-[source, cmd]
-ts-node src\index.ts -f -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>>
-
-. **From compiled JS file resultant from webpack:**
-
-Example with patchOverrides, output file and encoding:
-[source, cmd]
-node dist\tsmerger.js -f -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>> -o <<OUTPUT_FILE_PATH>> -e <<ENCODING>>
-
-Example without patch overrides and output file
-[source, cmd]
-node dist\tsmerger.js -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>> -e <<ENCODING>>
-
-Example without patchOverrides, output file and encoding:
-[source, cmd]
-node dist\tsmerger.js -f -b <<BASE_FILE_PATH>> -p <<PATCH_FILE_PATH>>
-
 
