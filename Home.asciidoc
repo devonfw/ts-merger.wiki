@@ -22,12 +22,6 @@ Currently, the merger supports the following AST node types:
 . Webpack
 [source, cmd]
 npm install -g webpack
-
-== Optional requirements
-
-. ts-node
-[source,cmd]
-npm install -g ts-node
 . yarn
 [source,cmd]
 npm install -g yarn
