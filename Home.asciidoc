@@ -28,4 +28,12 @@ npm install -g webpack
 [source,cmd]
 npm install -g yarn
 
+== Deploy new version to link:https://www.npmjs.com/package/@devonfw/ts-merger[npm]
+
+. be sure to have the permission to publish a new version, otherwise please contact admin of ts-merger
+. change version in package.json to the release version 
+. yarn install
+. yarn login
+. yarn publish
+. commit new code change to the ts-merger repo (master)
 
